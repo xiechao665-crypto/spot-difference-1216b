@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paws &amp; Pastries — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span class="logo-ring"></span><span class="logo-dot"></span></div>
+      <div>
+        <h1>Paws &amp; Pastries</h1>
+        <p class="tagline">Spot the difference &middot; four hand-drawn scenes</p>
+      </div>
+    </div>
+    <nav id="scene-tabs" aria-label="Choose a scene"></nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="chip scene-chip">
+      <span class="chip-label">Scene</span>
+      <strong id="hud-scene">Cat Café Morning</strong>
+    </div>
+    <div class="chip remain-chip">
+      <span class="chip-label">Differences remaining</span>
+      <strong><span id="hud-remaining">7</span><span class="of"> / <span id="hud-total">7</span></span></strong>
+    </div>
+    <div class="chip">
+      <span class="chip-label">Found</span>
+      <strong id="hud-found">0</strong>
+    </div>
+    <div class="chip">
+      <span class="chip-label">Score</span>
+      <strong id="hud-score">0</strong>
+    </div>
+    <div class="chip">
+      <span class="chip-label">Streak</span>
+      <strong id="hud-streak">—</strong>
+    </div>
+    <div class="chip timer-chip">
+      <span class="chip-label">Time</span>
+      <strong id="hud-time">2:30</strong>
+      <div class="timebar"><div id="timebar-fill"></div></div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+    </div>
+  </section>
+
+  <p id="message" role="status">Click a difference on either picture. Wrong clicks cost 5 seconds.</p>
+
+  <section id="panels">
+    <figure class="panel">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-note">study this one</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-left" width="560" height="420"></canvas>
+      </div>
+    </figure>
+    <figure class="panel">
+      <figcaption><span class="panel-tag changed">Changed</span><span class="panel-note">7 quiet changes hide here</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-right" width="560" height="420"></canvas>
+      </div>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="overlay-card">
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-text"></p>
+        <div class="overlay-actions">
+          <button id="btn-overlay-main" type="button">Next scene</button>
+          <button id="btn-overlay-again" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="help">
+    <span><kbd>Mouse</kbd> click either picture</span>
+    <span><kbd>←↑↓→</kbd> move ring &middot; <kbd>Enter</kbd> mark &middot; <kbd>Tab</kbd> switch picture</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>P</kbd> pause</span>
+    <span><kbd>R</kbd> restart</span>
+    <span><kbd>1</kbd>–<kbd>4</kbd> scene</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
